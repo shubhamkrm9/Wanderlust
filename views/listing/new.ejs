@@ -1,0 +1,49 @@
+<% layout("/layouts/boilerplate")-%>
+<body>
+    
+    <div class="col-8 offset-2"><br><br>
+        <h3>Create a New List</h3><br>
+        
+        <form method="post" action="/listings">
+            <div>
+                <label for="title" class="form-label">Title:</label>
+                <input name="listing[title]" placeholder="Add a Catchy Title" class="form-control" required>
+            </div>
+
+            <br>
+            <div>
+                <label for="description" class="form-label">Description:</label>
+                <textarea name="listing[description]" placeholder="Enter description..." class="form-control"></textarea>
+            </div>
+            <br>
+            <div>
+                <label for="image" class="form-label">Image:</label>
+                <input name="listing[image.url]" placeholder="Enter Image URL/link" class="form-control" >
+            </div>
+            <br>
+            <div class="row">
+                <div class="mb-3 col-md-4">
+                    <label for="price" class="form-label">Price:</label>
+                    <input name="listing[price]" placeholder="Enter price" type="number" step="100" class="form-control" >
+                </div>
+                
+                <div class="mb-3 col-md-8">
+                    <label for="country" class="form-label">Country:</label>
+                    <input name="listing[country]" placeholder="Enter Country name " class="form-control">
+            </div>
+            </div>
+            
+            <br>
+            <div>
+                <label for="location" class="form-label">Location:</label>
+                <input name="listing[location]" placeholder="Enter Loaction" class="form-control">
+                
+            </div>
+            <br><br>
+            <button type="submit" class="btn btn-dark mb-3 add-btn">Submit</button>
+            <button type="reset" class="btn btn-dark ms-4 mb-3">Reset</button> 
+        </form>
+    </div>
+
+    
+</body>

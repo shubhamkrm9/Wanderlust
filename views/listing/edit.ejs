@@ -1,0 +1,42 @@
+<% layout("/layouts/boilerplate")-%>
+<body>
+     <div class="col-8 offset-2"><br>
+        <h3>Edit Your Listing</h3><br>
+        <form method="post" action="/listings/<%=listing._id%>?_method=PUT">
+            <div class="mb-3">
+                <label for="title" class="form-label" >Title:</label>
+                <input value="<%=listing.title%>" name="listing[title]" class="form-control" required>
+            </div>
+            <div class="mb-3">
+                <label for="description" class="form-label" >Description:</label>
+                <textarea name="listing[description]" class="form-control"><%=listing.description%> </textarea>
+            </div>
+            <div class="mb-3">
+                <label for="image.url" class="form-label" >Image:</label>
+                <input name="listing[image.url]" value="<%=listing.image.url%>" class="form-control">
+            </div>
+            <div class="row ">
+                    <div class="mb-3 col-md-4">
+                    <label for="price" class="form-label" >Price:</label>
+                    <input name="listing[price]" value="<%=listing.price%> " class="form-control" type="number" step="100">
+                </div>
+                
+            
+                <div class="mb-3 col-md-8">
+                    <label for="country" class="form-label" >Country:</label>
+                    <input name="listing[country]"  class="form-control" value="<%=listing.country%>">
+                </div>
+            </div>
+            
+            <div class="mb-3">
+                <label for="location" class="form-label" >Location:</label>
+                <input name="listing[location]" value="<%=listing.location%>" class="form-control">
+            </div>
+            
+            <br><br> 
+            <button type="submit" class="btn btn-dark mb-3 edit-btn">Submit</button>
+            <button type="reset" class="btn btn-dark ms-4 mb-3">Reset</button> 
+        </form>
+     </div>
+        
+</body>
