@@ -1,10 +1,4 @@
 const mongoose = require("mongoose");
-// mongoose
-//   .connect("mongodb://127.0.0.1:27017/wanderlust", {
-//   })
-//   .then(() => console.log("MongoDB connected"))
-//   .catch((err) => console.error("MongoDB connection error:", err));
-
 const schema=mongoose.Schema;
 const listingSchema = new schema({
 title:{
@@ -32,7 +26,13 @@ country:{
 },
 location:{
     type:String
-}
+},
+reviews:[
+    {
+        type:schema.Types.ObjectId,
+        ref:"Review",
+    },
+],
 });
 
 const Listing = mongoose.model("Listing", listingSchema);
